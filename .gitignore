@@ -1,0 +1,40 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets (NEVER commit!)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Raw data, local DBs & ML artifacts (live in S3/DBs, not Git)
+data/raw/*
+!data/raw/.gitkeep
+*.pdf
+*.db
+*.sqlite*
+*.joblib
+*.ubj
+mlruns/
+
+# Terraform state (lives in S3 remote backend, not Git)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
