@@ -35,9 +35,7 @@ class Settings(BaseSettings):
     gemini_api_key: SecretStr | None = None
 
     # Data Stores (added in Phases 1-2 & 7)
-    postgres_dsn: SecretStr = SecretStr(
-        "postgresql://vulngraph:vulngraph@localhost:5432/vulngraph"
-    )
+    postgres_dsn: SecretStr = SecretStr("postgresql://vulngraph:vulngraph@localhost:5432/vulngraph")
     qdrant_url: str = "http://localhost:6333"
     qdrant_api_key: SecretStr | None = None
     qdrant_collection_alias: str = "vulngraph_chunks_active"
