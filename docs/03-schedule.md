@@ -17,7 +17,7 @@
 - [x] **Day 1:** Architecture v1.0, schemas, `git init`, `.gitignore`, Commit #1 (`0e82b7f`)
 - [x] **Day 2:** `feat/project-setup`, `pyproject.toml`, `uv venv`, `config.py`, `logging.py`, FastAPI `/health/live` & `/health/ready`
 - [x] **Day 3:** First `pytest` tests, `ruff`/`mypy` checks, push to GitHub, add `.github/workflows/ci.yml`
-- [ ] **Day 4:** Open first Pull Request, watch CI run green (intentionally break & fix one lint error!), merge to `main`
+- [x] **Day 4:** Open first Pull Request, watch CI run green (intentionally break & fix one lint error!), merge to `main`
 - [ ] **Day 5:** Set up PostgreSQL (Neon free or local Docker) + Alembic migrations concept
 - [ ] **Day 6:** Create core tables (`data_versions`, `vulnerabilities`, `vulnerability_aliases`, `source_observations`, `package_affected_ranges`)
 

@@ -7,9 +7,18 @@ from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
+def to_psycopg_url(url: str) -> str:
+    """Ensure SQLAlchemy uses psycopg v3 driver for PostgreSQL URLs."""
+    if url.startswith("postgresql://"):
+        return url.replace("postgresql://", "postgresql+psycopg://", 1)
+    if url.startswith("postgres://"):
+        return url.replace("postgres://", "postgresql+psycopg://", 1)
+    return url
+
+
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_file=".env",
+        env_file=(".env", ".env.local"),
         env_file_encoding="utf-8",
         extra="ignore",
         case_sensitive=False,
@@ -34,8 +43,13 @@ class Settings(BaseSettings):
     groq_api_key: SecretStr | None = None
     gemini_api_key: SecretStr | None = None
 
-    # Data Stores (added in Phases 1-2 & 7)
-    postgres_dsn: SecretStr = SecretStr("postgresql://vulngraph:vulngraph@localhost:5432/vulngraph")
+    # PostgreSQL (pooled for app runtime, unpooled/direct for Alembic migrations)
+    database_url: SecretStr = SecretStr("postgresql://vulngraph:vulngraph@localhost:5432/vulngraph")
+    database_url_unpooled: SecretStr = SecretStr(
+        "postgresql://vulngraph:vulngraph@localhost:5432/vulngraph"
+    )
+
+    # Other Data Stores (added in Phases 2 & 7)
     qdrant_url: str = "http://localhost:6333"
     qdrant_api_key: SecretStr | None = None
     qdrant_collection_alias: str = "vulngraph_chunks_active"
